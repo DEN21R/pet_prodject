@@ -66,7 +66,17 @@ function Header() {
           onClick={() => navigate('/')}
         />
 
-        <Box sx={{ display: 'flex', gap: 4 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+            flexDirection: {
+              xs: 'column',
+              md: 'row',
+            },
+          }}
+        >
           {menuNav.map((el, index) => (
             <NavLink
               key={index}
