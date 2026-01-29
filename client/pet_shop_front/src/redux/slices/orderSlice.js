@@ -5,6 +5,10 @@ export const sendOrder = createAsyncThunk('order/send', async (orderData) => {
   const response = await api.post('/order/send', orderData)
   return response.data
 })
+export const saleOrder = createAsyncThunk('/sale/send', async (orderData) => {
+  const response = await api.post('/sale/send', orderData)
+  return response.data
+})
 
 const orderSlice = createSlice({
   name: 'order',
@@ -21,6 +25,15 @@ const orderSlice = createSlice({
         state.status = 'success'
       })
       .addCase(sendOrder.rejected, (state) => {
+        state.status = 'error'
+      })
+      .addCase(saleOrder.pending, (state) => {
+        state.status = 'loading'
+      })
+      .addCase(saleOrder.fulfilled, (state) => {
+        state.status = 'success'
+      })
+      .addCase(saleOrder.rejected, (state) => {
         state.status = 'error'
       })
   },

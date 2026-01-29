@@ -126,7 +126,7 @@ function Product() {
             sx={{
               display: 'flex',
               alignItems: 'center',
-              gap: 2,
+              gap: 4,
               flexDirection: {
                 sm: 'column',
                 md: 'row',
@@ -138,7 +138,7 @@ function Product() {
               variant="contained"
               sx={{
                 backgroundColor: '#0D50FF',
-                padding: 'clamp(7px, 1.5vw, 17px) clamp(20px, 6vw, 108px)',
+                padding: 'clamp(7px, 1.5vw, 17px) clamp(20px, 8vw, 108px)',
               }}
               onClick={handleAddToCart}
             >

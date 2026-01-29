@@ -50,8 +50,8 @@ function FormOrder({ onOrderSuccess }) {
         }
       })
       .catch((error) => {
-        console.error('Ошибка отправки заказа:', error)
-        alert('Ошибка при отправке заказа')
+        console.error(error)
+        alert('Error sending order')
       })
   }
 
