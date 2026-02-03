@@ -1,4 +1,5 @@
-import { AppBar, Toolbar, Box } from '@mui/material'
+import { AppBar, Toolbar, Box, MenuItem, Menu } from '@mui/material'
+import MenuIcon from '@mui/icons-material/Menu'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import logo from '../../assets/logo.png'
@@ -7,6 +8,7 @@ import styles from './styles.module.css'
 import { styled } from '@mui/material/styles'
 import IconButton from '@mui/material/IconButton'
 import Badge, { badgeClasses } from '@mui/material/Badge'
+import { useState } from 'react'
 
 const CartBadge = styled(Badge)`
   & .${badgeClasses.badge} {
@@ -37,6 +39,16 @@ const menuNav = [
 ]
 
 function Header() {
+  const [anchorEl, setAnchorEl] = useState(null)
+  const open = Boolean(anchorEl)
+
+  const handleOpenMenu = (event) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleCloseMenu = () => {
+    setAnchorEl(null)
+  }
   const navigate = useNavigate()
   const cartTotal = useSelector((state) => state.cart.totalQuantity)
 
@@ -68,13 +80,9 @@ function Header() {
 
         <Box
           sx={{
-            display: 'flex',
             alignItems: 'center',
             gap: 4,
-            flexDirection: {
-              xs: 'column',
-              md: 'row',
-            },
+            display: { xs: 'none', md: 'flex' },
           }}
         >
           {menuNav.map((el, index) => (
@@ -90,7 +98,39 @@ function Header() {
             </NavLink>
           ))}
         </Box>
-
+        <IconButton
+          onClick={handleOpenMenu}
+          sx={{ display: { xs: 'flex', md: 'none' } }}
+        >
+          <MenuIcon sx={{ fontSize: '4rem' }} />
+        </IconButton>
+        <Menu
+          anchorEl={anchorEl}
+          open={open}
+          onClose={handleCloseMenu}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'right',
+          }}
+          transformOrigin={{
+            vertical: 'top',
+            horizontal: 'right',
+          }}
+        >
+          {menuNav.map((el, index) => (
+            <MenuItem key={index} onClick={handleCloseMenu}>
+              <NavLink
+                to={el.path}
+                className={styles.navLink}
+                style={({ isActive }) => ({
+                  color: isActive ? '#5c5c5c' : '#282828',
+                })}
+              >
+                {el.title}
+              </NavLink>
+            </MenuItem>
+          ))}
+        </Menu>
         <IconButton>
           <Box
             component="img"
